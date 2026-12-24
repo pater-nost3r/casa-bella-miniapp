@@ -1,0 +1,4 @@
+# Скопируйте в .dev.vars для локального запуска. Настоящие значения в git не попадают.
+BOT_TOKEN=
+WEBHOOK_SECRET=
+SESSION_SECRET=any-random-string-of-32-characters

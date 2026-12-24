@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "casa-bella",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "dist", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*", "/photo/*"] },
+  // database_id подставьте после команды: npx wrangler d1 create casa-bella
+  "d1_databases": [{ "binding": "DB", "database_name": "casa-bella", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }],
+  "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "casa-bella-photos" }],
+  "triggers": { "crons": ["* * * * *"] },
+  "observability": { "enabled": true },
+  "vars": {
+    "APP_URL": "https://casa-bella.example.workers.dev",
+    "BOT_USERNAME": "",
+    "APP_NAME": "app",
+    "ADMIN_IDS": "",
+    "DEMO_ENABLED": "1",
+    "INIT_DATA_TTL": "86400",
+    "TZ_NAME": "Asia/Almaty"
+  }
+  // Секреты (npx wrangler secret put ИМЯ): BOT_TOKEN, WEBHOOK_SECRET, SESSION_SECRET, PAYMENT_TEST_TOKEN (необязательно)
+}

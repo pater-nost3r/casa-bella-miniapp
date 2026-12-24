@@ -1,0 +1,39 @@
+{
+  "name": "casa-bella-miniapp",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && tsc -p worker && vite build",
+    "build:demo": "vite build -c vite.demo.config.ts",
+    "typecheck": "tsc --noEmit && tsc -p worker",
+    "seed": "node scripts/seed.ts",
+    "db:local": "wrangler d1 migrations apply casa-bella --local",
+    "start": "npm run build && npm run db:local && wrangler dev",
+    "bot:setup": "node scripts/bot-setup.ts",
+    "test": "vitest run",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "hono": "^5.0.5",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource/yeseva-one": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "sql.js": "^1.17.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}
